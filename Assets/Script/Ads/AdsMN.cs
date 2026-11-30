@@ -73,46 +73,47 @@ public class AdsMN : MonoBehaviour
     void SdkInitializationCompletedEvent(LevelPlayConfiguration config)
     {
         //Debug.Log($"[LevelPlaySample] Received SdkInitializationCompletedEvent with Config: {config}");
-        print("Init complete");
+        print("1.Init complete");
         EnableAds();
         isAdsEnable = true;
     }
     void SdkInitializationFailedEvent(LevelPlayInitError error) 
     {
         //Debug.Log($"[LevelPlaySample] Received SdkInitializationFailedEvent with Error: {error}");
-        print("Init Failed");
+        print("1.Init Failed");
     } 
     #endregion
 
     public void LoadAds(int a)
     {
-        switch (a)
+        if (a == 1)
         {
-            case 1:
-                //Load All On Init
-                bannerAds.LoadAd();
-                rewardAds.LoadAd();
-                interstitalAds.LoadAd();
-                break;
-            case 2:
-                //Load Only Interstial
-                interstitalAds.LoadAd();
-                break;
-            case 3:
-                //Load Only Reward
-                rewardAds.LoadAd();
-                break;
-            case 4:
-                //Load Only Banner
-                bannerAds.LoadAd();
-                ShowBannerAds();
-                break;
+            //Load All On Init
+            bannerAds.LoadAd();
+            rewardAds.LoadAd();
+            interstitalAds.LoadAd();
+        }
+        else if (a == 2)
+        {
+            //Load Only Interstial
+            interstitalAds.LoadAd();
+        }
+        else if (a == 3)
+        {
+            //Load Only Reward
+            rewardAds.LoadAd();
+        }
+        else if (a == 4)
+        {
+            //Load Only Banner
+            bannerAds.LoadAd();
+            Debug.Log("Call Load Banner From BannerOnAdLoadFailedEvent");
         }
     }
 
     public void ShowBannerAds()
     {
-        print("in call show Banner Ads");
+        print("3.in call show Banner Ads");
         bannerAds.ShowAd();
     }
 
@@ -139,6 +140,7 @@ public class AdsMN : MonoBehaviour
     void RewardedVideoOnAdLoadFailedEvent(LevelPlayAdError error)
     {
         isRewardLoaded = false;
+        LoadAds(3);
         Debug.Log($"[LevelPlaySample] Received RewardedVideoOnAdLoadFailedEvent With Error: {error}");
     }
 
@@ -186,6 +188,7 @@ public class AdsMN : MonoBehaviour
     void InterstitialOnAdLoadFailedEvent(LevelPlayAdError error)
     {
         isInterstialLoaded = false;
+        LoadAds(2);
         Debug.Log($"[LevelPlaySample] Received InterstitialOnAdLoadFailedEvent With Error: {error}");
     }
 
@@ -220,46 +223,52 @@ public class AdsMN : MonoBehaviour
     #region Banner AdInfo
     void BannerOnAdLoadedEvent(LevelPlayAdInfo adInfo)
     {
-        print("Ads Banner loaded");
+        print("2.Ads Banner loaded");
+        print("2.Ads infor: " +  adInfo);
         ShowBannerAds();
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadedEvent With AdInfo: {adInfo}");
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadedEvent With AdInfo: {adInfo}");
     }
 
     void BannerOnAdLoadFailedEvent(LevelPlayAdError error)
     {
-        print("Ads Banner null");
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadFailedEvent With Error: {error}");
+        print("2.Ads Banner Load Fail");
+        print("2.Ads Error: " + error);
+        LoadAds(4);
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadFailedEvent With Error: {error}");
     }
 
     void BannerOnAdClickedEvent(LevelPlayAdInfo adInfo)
     {
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdClickedEvent With AdInfo: {adInfo}");
+        print("Ads Cliked");
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdClickedEvent With AdInfo: {adInfo}");
     }
 
     void BannerOnAdDisplayedEvent(LevelPlayAdInfo adInfo)
     {
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdDisplayedEvent With AdInfo: {adInfo}");
+        print("4.Ads Show Success");
+        print("4.Ads Infor Showed: " + adInfo);
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdDisplayedEvent With AdInfo: {adInfo}");
     }
 #pragma warning disable 0618
     void BannerOnAdDisplayFailedEvent(LevelPlayAdInfo adInfo, LevelPlayAdError adInfoError)
     {
-        print("Ads Banner Display Fail");
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdDisplayFailedEvent With AdInfoError: {adInfoError}");
+        print("4.Ads Banner Display Fail");
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdDisplayFailedEvent With AdInfoError: {adInfoError}");
     }
 #pragma warning restore 0618
     void BannerOnAdCollapsedEvent(LevelPlayAdInfo adInfo)
     {
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdCollapsedEvent With AdInfo: {adInfo}");
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdCollapsedEvent With AdInfo: {adInfo}");
     }
 
     void BannerOnAdLeftApplicationEvent(LevelPlayAdInfo adInfo)
     {
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdLeftApplicationEvent With AdInfo: {adInfo}");
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdLeftApplicationEvent With AdInfo: {adInfo}");
     }
 
     void BannerOnAdExpandedEvent(LevelPlayAdInfo adInfo)
     {
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdExpandedEvent With AdInfo: {adInfo}");
+        //Debug.Log($"[LevelPlaySample] Received BannerOnAdExpandedEvent With AdInfo: {adInfo}");
     }
 
     #endregion
@@ -267,8 +276,8 @@ public class AdsMN : MonoBehaviour
     #region ImpressionSuccess callback handler
     void ImpressionDataReadyEvent(LevelPlayImpressionData impressionData)
     {
-        Debug.Log($"[LevelPlaySample] Received ImpressionDataReadyEvent ToString(): {impressionData}");
-        Debug.Log($"[LevelPlaySample] Received ImpressionDataReadyEvent allData: {impressionData.AllData}");
+        //Debug.Log($"[LevelPlaySample] Received ImpressionDataReadyEvent ToString(): {impressionData}");
+        //Debug.Log($"[LevelPlaySample] Received ImpressionDataReadyEvent allData: {impressionData.AllData}");
     }
     #endregion
 }

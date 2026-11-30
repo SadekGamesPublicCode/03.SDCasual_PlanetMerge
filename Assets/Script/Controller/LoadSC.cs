@@ -13,7 +13,7 @@ public class LoadSC : MonoBehaviour
     private int curLoadCOunt;
     void Start()
     {
-        versionTxt.text = Application.version;
+        versionTxt.text = "v."+ Application.version;
         curLoadCOunt = 0;
         loadSlide.maxValue = 1;
         loadSlide.minValue = loadSlide.value = 0;

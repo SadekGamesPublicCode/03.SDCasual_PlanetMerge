@@ -25,6 +25,7 @@ public class GenMNSC : Singleton<GenMNSC>
     public bool isEndGame;
     [SerializeField] SoundSC sfxCtr;
     [SerializeField] MainThemeSC themeCtr;
+    [SerializeField] GameObject updateNotifyPnl;
     private void Awake() => DontDestroyOnLoad(this);
     void Start()
     {
@@ -37,7 +38,6 @@ public class GenMNSC : Singleton<GenMNSC>
         interAdsCount = 0;
         targetInterAdsCount = 3;
         Invoke(nameof(OnShowRate), 600f);
-        InvokeRepeating(nameof(OnCallLoadBannerAds), 0f, 10f);
     }
     void Update() { }
     public void AssistObjectPreload(int sceneOder)
@@ -155,5 +155,17 @@ public class GenMNSC : Singleton<GenMNSC>
     {
         //Refresh Banner Ads In Runtime
         adsCtr.LoadAds(4);
+    }
+    public void OnShowNotify()
+    {
+        updateNotifyPnl.gameObject.SetActive(true);
+    }
+    public void OnGoesToStore()
+    {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            Application.OpenURL("https://play.google.com/store/apps/details?id=com.SDSoft.MegrePlanet");
+        }
+        else if (Application.platform == RuntimePlatform.IPhonePlayer) { }
     }
 }

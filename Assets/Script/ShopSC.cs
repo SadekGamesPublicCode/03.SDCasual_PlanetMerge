@@ -8,7 +8,7 @@ public class ShopSC : MonoBehaviour
     [HideInInspector] GenMNSC genCtr;
     [HideInInspector] HomeSC homeCtr;
     [HideInInspector] DataSC data;
-    [SerializeField] GameObject powerupPnl, moneypackPnl, outOfMoneyPnl;
+    [SerializeField] GameObject powerupPnl, outOfMoneyPnl;
     [SerializeField] Text pGemTxt, pMOneyTxt;
     [SerializeField] Text priceGuideTxt, priceClockTxt, priceMatchTxt;
     int pCurMoney, pCurGem;
@@ -19,7 +19,6 @@ public class ShopSC : MonoBehaviour
         genCtr = GameObject.Find("GenMN").GetComponent<GenMNSC>();
         data = GameObject.Find("GenMN").GetComponent<DataSC>();
         homeCtr = GameObject.Find("MenuMN").GetComponent<HomeSC>();
-        moneypackPnl.gameObject.SetActive(false);
         outOfMoneyPnl.gameObject.SetActive(false);
         SetPrice();
         LoadPlayerData();
