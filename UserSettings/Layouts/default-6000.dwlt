@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 989
   m_ShowMode: 4
-  m_Title: Build Profiles
+  m_Title: Hierarchy
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -120,7 +120,7 @@ MonoBehaviour:
   m_MinSize: {x: 400, y: 112}
   m_MaxSize: {x: 32384, y: 16192}
   vertical: 0
-  controlID: 50
+  controlID: 100
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -146,7 +146,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 51
+  controlID: 40
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -265,7 +265,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: BuildProfileWindow
+  m_Name: InspectorWindow
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -274,14 +274,14 @@ MonoBehaviour:
     y: 0
     width: 661
     height: 933
-  m_MinSize: {x: 727, y: 426}
+  m_MinSize: {x: 277, y: 76}
   m_MaxSize: {x: 4002, y: 4026}
-  m_ActualView: {fileID: 21}
+  m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 14}
   - {fileID: 21}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &12
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -684,19 +684,30 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -11296
-      - m_Data: -11220
-      - m_Data: -10354
-      - m_Data: -10310
-      - m_Data: -10006
-      - m_Data: -9704
-      - m_Data: -1260
-      - m_Data: -560
-      - m_Data: 60928
+      - m_Data: -21052
+      - m_Data: -20724
+      - m_Data: -872
+      - m_Data: 57570
+      - m_Data: 58130
+      - m_Data: 58138
+      - m_Data: 58166
+      - m_Data: 58192
+      - m_Data: 58318
+      - m_Data: 58632
+      - m_Data: 71018
+      - m_Data: 71190
+      - m_Data: 71360
+      - m_Data: 71424
+      - m_Data: 71764
+      - m_Data: 71880
+      - m_Data: 71990
+      - m_Data: 72072
+      - m_Data: 72088
+      - m_Data: 72096
       m_RenameOverlay:
         m_UserAcceptedRename: 0
-        m_Name: BTN_Infinite
-        m_OriginalName: BTN_Infinite
+        m_Name: 
+        m_OriginalName: 
         m_EditFieldRect:
           serializedVersion: 2
           x: 0
@@ -704,10 +715,10 @@ MonoBehaviour:
           width: 0
           height: 0
         m_UserData:
-          m_Data: 60036
+          m_Data: 0
         m_IsWaitingForDelay: 0
         m_IsRenaming: 0
-        m_OriginalEventType: 0
+        m_OriginalEventType: 11
         m_IsRenamingFilename: 0
         m_TrimLeadingAndTrailingWhitespace: 0
         m_ClientGUIView: {fileID: 8}
@@ -1465,7 +1476,7 @@ MonoBehaviour:
   m_Size:
     m_Target: 1703.6244
     speed: 2
-    m_Value: 1703.6194
+    m_Value: 1703.6244
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1620,14 +1631,16 @@ MonoBehaviour:
     m_IsLocked: 1
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 0}
+    scrollPos: {x: 0, y: 6}
     m_SelectedIDs:
-    - m_Data: 59582
+    - m_Data: 59644
     m_LastClickedID:
-      m_Data: 59582
+      m_Data: 59644
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 58926
+    - m_Data: 58972
+    - m_Data: 59642
+    - m_Data: 60042
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1661,7 +1674,7 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 58926
+    - m_Data: 58972
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
